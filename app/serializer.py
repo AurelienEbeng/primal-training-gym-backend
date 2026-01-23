@@ -5,4 +5,4 @@ from . models import *
 class ReactSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reservations
-        fields = ['classType', 'time', 'date']
+        fields = ['name','classType', 'time', 'date']

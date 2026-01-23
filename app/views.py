@@ -11,7 +11,7 @@ class ReactView(APIView):
     serializer_class = ReactSerializer
 
     def get(self, request):
-        output = [{"classType": output.classType, "time": output.time, "date": output.date}
+        output = [{"name":output.name,"classType": output.classType, "time": output.time, "date": output.date}
                   for output in Reservations.objects.all()]
         return Response(output)
 
