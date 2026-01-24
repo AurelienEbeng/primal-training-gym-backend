@@ -33,3 +33,14 @@ class ReactView(APIView):
         snippet.delete() # Deletes the object from the database
         # Return a 204 No Content response upon successful deletion
         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+    def put(self, request, pk):
+        """
+        Handles PUT requests: update an existing snippet identified by pk.
+        """
+        snippet = get_object_or_404(Reservations, pk=pk)
+        serializer = ReactSerializer(snippet, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

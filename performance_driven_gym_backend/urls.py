@@ -21,5 +21,5 @@ from app.views import *
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', ReactView.as_view(), name="xxx"),
-    path('delete/<int:pk>/', ReactView.as_view(), name='delete-reservation'),
+    path('<int:pk>/', ReactView.as_view(), name='djdjd'),
 ]
