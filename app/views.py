@@ -3,6 +3,8 @@ from rest_framework.views import APIView
 from . models import *
 from rest_framework.response import Response
 from . serializer import *
+from rest_framework import status
+from django.shortcuts import get_object_or_404
 # Create your views here.
 
 
@@ -22,3 +24,12 @@ class ReactView(APIView):
         if serializer.is_valid(raise_exception=True):
             serializer.save()
             return Response(serializer.data)
+        
+    def delete(self, request, pk, format=None):
+        """
+        Handles the DELETE request for a single object instance.
+        """
+        snippet = get_object_or_404(Reservations, pk=pk)
+        snippet.delete() # Deletes the object from the database
+        # Return a 204 No Content response upon successful deletion
+        return Response(status=status.HTTP_204_NO_CONTENT)
