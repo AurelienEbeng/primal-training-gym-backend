@@ -13,7 +13,7 @@ def is_weekend(date_obj):
     return date_obj.weekday() >= 5
         
 def convert_str_to_time(time_string):
-    format_string = "%H:%M:%S"
+    format_string = "%I:%M %p"
     return datetime.strptime(time_string, format_string).time()
 
 def validate_form_data(date,time,classType):
@@ -21,19 +21,21 @@ def validate_form_data(date,time,classType):
     is_it_a_weekend = is_weekend(date)
     is_valid = True
     error_message = ""
+    eight_am = convert_str_to_time("08:00 AM")
+    six_am = convert_str_to_time("06:00 AM")
+    ten_am = convert_str_to_time("10:00 AM")
     if classType == "Strength":
-        if (is_it_a_holiday or is_it_a_weekend) and (time != convert_str_to_time("08:00:00")):
+        if (is_it_a_holiday or is_it_a_weekend) and (time != eight_am ):
             is_valid=False
             error_message="The time choosen for weekend or holiday strength classes was not 8AM"
-        elif time != convert_str_to_time("06:00:00"):
+        elif not is_it_a_holiday and not is_it_a_weekend and time != six_am:
             error_message = "The time choosen for weekday strength classes was not 6AM"
             is_valid=False
     elif classType == "Conditioning":
-        if (is_it_a_holiday or is_it_a_weekend) and (time != convert_str_to_time("10:00:00")):
+        if (is_it_a_holiday or is_it_a_weekend) and (time != ten_am):
             error_message = "The time choosen for weekend or holiday conditioning classes was not 10AM"
             is_valid=False
-        else:
-            if time != convert_str_to_time("08:00:00"):
+        elif not is_it_a_holiday and not is_it_a_weekend and time != eight_am:
                 error_message = "The time choosen for weekday conditioning classes was not 8AM"
                 is_valid=False
     elif classType == "Community Classes":
@@ -41,7 +43,7 @@ def validate_form_data(date,time,classType):
             error_message = "We do not offer community classes during the weekend"
             is_valid=False
         else:
-            if time != convert_str_to_time("08:00:00"):
+            if not is_it_a_holiday and not is_it_a_weekend and time != eight_am:
                 error_message = "The time choosen for weekday community classes was not 8AM"
                 is_valid=False
     else:
