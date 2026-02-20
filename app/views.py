@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from . serializer import *
 from rest_framework import status
 from django.shortcuts import get_object_or_404
+from .services import *
 # Create your views here.
 
 
@@ -19,9 +20,14 @@ class ReactView(APIView):
         return Response(output)
 
     def post(self, request):
-
         serializer = ReactSerializer(data=request.data)
         if serializer.is_valid(raise_exception=True):
+            is_form_data_valid, error_message = validate_form_data(serializer.validated_data.get('date'),
+                                                                   serializer.validated_data.get('time'),
+                                                                   serializer.validated_data.get('classType'))
+            if is_form_data_valid == False:
+                return Response(data=error_message,status=status.HTTP_400_BAD_REQUEST)
+            
             serializer.save()
             return Response(serializer.data)
         

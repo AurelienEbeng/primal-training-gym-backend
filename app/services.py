@@ -1,0 +1,50 @@
+import holidays
+from datetime import datetime
+
+def is_holiday(check_date, country='CA'):
+    country_holidays = holidays.country_holidays(country)
+    if check_date in country_holidays:
+        return True
+    else:
+        return False
+            
+def is_weekend(date_obj):
+     # Monday is 0, Sunday is 6
+    return date_obj.weekday() >= 5
+        
+def convert_str_to_time(time_string):
+    format_string = "%H:%M:%S"
+    return datetime.strptime(time_string, format_string).time()
+
+def validate_form_data(date,time,classType):
+    is_it_a_holiday = is_holiday(date)
+    is_it_a_weekend = is_weekend(date)
+    is_valid = True
+    error_message = ""
+    if classType == "Strength":
+        if (is_it_a_holiday or is_it_a_weekend) and (time != convert_str_to_time("08:00:00")):
+            is_valid=False
+            error_message="The time choosen for weekend or holiday strength classes was not 8AM"
+        elif time != convert_str_to_time("06:00:00"):
+            error_message = "The time choosen for weekday strength classes was not 6AM"
+            is_valid=False
+    elif classType == "Conditioning":
+        if (is_it_a_holiday or is_it_a_weekend) and (time != convert_str_to_time("10:00:00")):
+            error_message = "The time choosen for weekend or holiday conditioning classes was not 10AM"
+            is_valid=False
+        else:
+            if time != convert_str_to_time("08:00:00"):
+                error_message = "The time choosen for weekday conditioning classes was not 8AM"
+                is_valid=False
+    elif classType == "Community Classes":
+        if is_it_a_weekend:
+            error_message = "We do not offer community classes during the weekend"
+            is_valid=False
+        else:
+            if time != convert_str_to_time("08:00:00"):
+                error_message = "The time choosen for weekday community classes was not 8AM"
+                is_valid=False
+    else:
+        error_message = "We do not offer selected classes"
+        is_valid=False
+    return is_valid, error_message
