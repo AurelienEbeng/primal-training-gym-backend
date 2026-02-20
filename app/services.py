@@ -50,3 +50,9 @@ def validate_form_data(date,time,classType):
         error_message = "We do not offer selected classes"
         is_valid=False
     return is_valid, error_message
+
+def update_mutable_data_with_correct_time_format(mutable_data):
+    time_from_request = mutable_data['time']
+    converted_time = convert_str_to_time(time_from_request)
+    mutable_data['time'] = converted_time
+    return mutable_data

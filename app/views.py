@@ -20,10 +20,7 @@ class ReactView(APIView):
         return Response(output)
 
     def post(self, request):
-        mutable_data = request.data.copy()
-        time_from_request = request.data.get('time')
-        converted_time = convert_str_to_time(time_from_request)
-        mutable_data['time'] = converted_time
+        mutable_data = update_mutable_data_with_correct_time_format(request.data.copy())
         serializer = ReactSerializer(data=mutable_data)
         if serializer.is_valid(raise_exception=True):
             is_form_data_valid, error_message = validate_form_data(serializer.validated_data.get('date'),
