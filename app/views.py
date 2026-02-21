@@ -23,6 +23,11 @@ class ReactView(APIView):
         mutable_data = update_mutable_data_with_correct_time_format(request.data.copy())
         serializer = ReactSerializer(data=mutable_data)
         if serializer.is_valid(raise_exception=True):
+            is_the_class_in_the_past,error_message = is_class_in_the_past(serializer.validated_data.get('date'),
+                                                                   serializer.validated_data.get('classType'))
+            if is_the_class_in_the_past:
+                return Response(data=error_message,status=status.HTTP_400_BAD_REQUEST)
+            
             is_form_data_valid, error_message = validate_form_data(serializer.validated_data.get('date'),
                                                                    serializer.validated_data.get('time'),
                                                                    serializer.validated_data.get('classType'))
