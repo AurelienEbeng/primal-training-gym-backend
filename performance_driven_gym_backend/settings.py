@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-@l+1(6ea=3$_9d+c!n=fj=6k$qs+-iryzs0hqx2cm^)i4y2@70'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["borderless.pythonanywhere.com"]
 
 
 # Application definition
