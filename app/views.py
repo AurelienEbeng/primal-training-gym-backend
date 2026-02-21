@@ -46,8 +46,15 @@ class ReactView(APIView):
         Handles PUT requests: update an existing snippet identified by pk.
         """
         snippet = get_object_or_404(Reservations, pk=pk)
-        serializer = ReactSerializer(snippet, data=request.data)
+        mutable_data = update_mutable_data_with_correct_time_format(request.data.copy())
+        serializer = ReactSerializer(snippet, data=mutable_data)
         if serializer.is_valid():
+            is_form_data_valid, error_message = validate_form_data(serializer.validated_data.get('date'),
+                                                                   serializer.validated_data.get('time'),
+                                                                   serializer.validated_data.get('classType'))
+            if is_form_data_valid == False:
+                return Response(data=error_message,status=status.HTTP_400_BAD_REQUEST)
+            
             serializer.save()
             return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

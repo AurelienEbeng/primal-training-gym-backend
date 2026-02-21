@@ -13,8 +13,11 @@ def is_weekend(date_obj):
     return date_obj.weekday() >= 5
         
 def convert_str_to_time(time_string):
-    format_string = "%I:%M %p"
-    return datetime.strptime(time_string, format_string).time()
+    try:
+        format_string = "%I:%M %p"
+        return datetime.strptime(time_string, format_string).time()
+    except ValueError:
+        return time_string
 
 def validate_form_data(date,time,classType):
     is_it_a_holiday = is_holiday(date)
